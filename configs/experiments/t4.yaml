@@ -1,0 +1,4 @@
+# LOCKED. Deadline-safe scope for a T4. The problem counts are fixed after the pilot, before any test result exists.
+main: {systems: [B1, B2, B3, M1], budget: 16384, seeds: [101], test_problems: {minif2f: 40, putnambench: 20}}
+ablation: {systems: [M1_no_cost], budget: 16384, seeds: [101]}
+agent_common: {caps: {RETRY: 8192, REPAIR: 6144, RETRIEVE: 8192, SKETCH: 4096, LEMMA: 4096}}

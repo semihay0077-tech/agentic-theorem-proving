@@ -1,0 +1,68 @@
+# Central project configuration (Stage 2).
+# Every value here is hashed into the config hash of any artifact that depends on it.
+project:
+  name: agentic-atp
+  stage: 2
+  version: "0.2.1"
+
+paths:
+  # Persistent root on Google Drive (Colab). Override with env var ATP_DRIVE_ROOT.
+  drive_root: /content/drive/MyDrive/ATP582
+  # Fast, ephemeral local working directory (Colab VM disk). Override with ATP_LOCAL_ROOT.
+  local_root: /content/atp_work
+
+selection:
+  # Fixed before any model run (decision P-04, recorded 2026-12-10). Never change after test lists are frozen.
+  salt: "DSAI582-ATP-2026-stage2"
+  pilot:
+    minif2f: 20        # from miniF2F valid split only (D-09)
+    putnambench: 20    # from the 42 Rognvaldsson et al. train problems only (D-09)
+  test:
+    minif2f: 100       # from miniF2F test split
+    putnambench: 43    # all 43 Rognvaldsson et al. test problems (D-07)
+  # Pre-registered exclusion rules (applied automatically, independent of any model output):
+  #   R1 statement fails to elaborate deterministically (audit status STATEMENT_ERROR)
+  #   R2 exact duplicate (after binder renaming) of a development statement -> the test-side copy is excluded
+  # Items that are only PROPOSED and need manual approval before final freezing (split review):
+  #   P1 substantive difference from the pinned Numina corrected copy (notation-only differences are kept)
+  #   P2 persistent TIMEOUT / REPL_FAILURE / missing placeholder warning in the audit
+  #   P3 leakage flags (L0, L3, L4, L5) and cross-partition near-duplicates
+  # Statements are never modified. Shortfalls are reported, never filled with substitutes.
+  corrected_problem_policy: propose_exclusion_substantive_only
+  audit_max_attempts: 3
+
+lean:
+  candidates_file: configs/lean_envs.yaml
+  # Pre-registered environment selection rule (D-05). See docs/STAGE2_VALIDATION_REPORT.md.
+  selection_rule: >-
+    Audit candidate E1 first. Adopt E1 if every statement of the reference miniF2F source and all 85 Putnam
+    statements elaborate. Otherwise also audit E2 and adopt the candidate with the larger number of elaborating
+    statements; ties go to E1 (the prover's own training environment). The choice must be approved by the user.
+  statement_timeout_s: 120
+  # Separate limits: launching the REPL, importing Mathlib, one smoke case. (statement_timeout_s is per statement.)
+  repl_startup_timeout_s: 300
+  repl_import_timeout_s: 600
+  smoke_case_timeout_s: 300
+  # Lake v4.9 has no job-count option. If set, the build is pinned to the first N CPUs with taskset
+  # (limits CPU contention, NOT memory). null = use all CPUs.
+  build_cpu_limit: null
+  # Skip creating a new Drive snapshot if fewer than this many new .olean files were built since the last one.
+  snapshot_min_new_oleans: 50
+
+retrieval:
+  top_k: 5
+  bm25_k1: 1.5
+  bm25_b: 0.75
+  name_weight: 2           # name tokens repeated this many times in the document
+  include_docstrings: true
+  include_module_prefixes: ["Mathlib."]
+  exclude_module_prefixes: ["Archive", "Counterexamples", "MathlibExtras", "test", "Mathlib.Tactic.Linter"]
+  exclude_kinds: ["rec", "quot", "ctor"]
+
+leakage:
+  near_duplicate_jaccard: 0.85      # character 5-gram Jaccard threshold for near-duplicate statements
+  corpus_similarity_flag: 0.80      # normalised-type token-set similarity flag threshold (manual review)
+  bm25_candidates_per_statement: 20
+  exact_probe:
+    enabled: false                  # optional, expensive Lean `exact?` probe; enable in notebook section 14b
+    timeout_s: 60

@@ -1,0 +1,15 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Artifact manifest (artifacts/<name>/MANIFEST.json), written last and atomically",
+  "type": "object",
+  "required": ["name", "created_utc", "files", "total_bytes", "metadata"],
+  "properties": {
+    "files": {"type": "object", "additionalProperties": {"type": "object", "required": ["size", "sha256"],
+      "properties": {"size": {"type": "integer"}, "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"}}}},
+    "total_bytes": {"type": "integer"},
+    "metadata": {"type": "object"}
+  },
+  "x-sources-lock": {
+    "description": "datasets/sources_lock.json: {source_key: {url, repo, commit, path, sha256, bytes, locked_utc}}"
+  }
+}

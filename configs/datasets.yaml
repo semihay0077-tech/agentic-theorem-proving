@@ -1,0 +1,45 @@
+# Benchmark sources pinned to exact commits (D-06, D-07). Provenance checked 2026-12-10.
+# sha256 values are recorded at first acquisition into datasets/sources_lock.json (trust-on-first-use) and
+# verified on every later acquisition. The lock file is part of the experiment manifest.
+sources:
+  minif2f_deepseek:
+    role: primary            # authoritative Lean 4.9-compatible miniF2F (valid = dev/pilot, test = main test)
+    repo: deepseek-ai/DeepSeek-Prover-V1.5
+    commit: 2c4ba9119eef74d0d611f494261b2c5bae98c69a
+    path: datasets/minif2f.jsonl
+    licence: MIT (repository code licence)
+    expected_fields: [name, split, informal_prefix, formal_statement, goal, header]
+  minif2f_goedel:
+    role: cross_check        # Goedel-Prover-V2 evaluation copy (test split only); used to detect divergences
+    repo: Goedel-LM/Goedel-Prover-V2
+    commit: 2e9036e118464aa96a8bebaf9f5b9d091aa3585c
+    path: dataset/minif2f.jsonl
+    licence: Apache-2.0
+    expected_fields: [name, informal_prefix, formal_statement, split, lean4_code, problem_id]
+  putnam_rewrite:
+    role: primary            # Rognvaldsson et al. 85 Lean-4.9 Putnam problems
+    repo: eth-sri/optimizing-lean-agents
+    commit: e6c78653027a3b9c7ae5793363098a9834bf8fb3
+    path: dataset/putnam_rewrite_solved.jsonl
+    licence: MIT
+    expected_fields: [name, formal_statement, split, lean4_code, problem_id, informal_prefix, informal_solution, tags, informal_statement]
+    note: >-
+      The `split` field in this file does NOT encode the train/test partition (observed value "test" for train
+      problems). The partition is taken exclusively from putnam_split below.
+  putnam_split:
+    role: primary
+    repo: eth-sri/optimizing-lean-agents
+    commit: e6c78653027a3b9c7ae5793363098a9834bf8fb3
+    path: dataset/putnam_rewrite_solved_train_test_split.txt
+    licence: MIT
+  minif2f_numina:
+    role: corrections_reference   # published corrected miniF2F-test statements (Numina); compared, never substituted
+    hf_dataset: AI-MO/minif2f_test        # API reports id project-numina/minif2f_test
+    revision: 5def318348521dfc34875045a9ecddf729a2b49f   # HF dataset commit of 2025-07-04 (verified via HF API 2026-12-11)
+    files: [data/train-00000-of-00001.parquet]
+    licence: apache-2.0
+    optional: true
+
+selection_scope_note: >-
+  The PutnamBench subset was selected by Rognvaldsson et al. as problems reported solved by Goedel-Prover-V2-32B
+  (self-correction, pass@192). Results on it must not be generalised to the full PutnamBench population.

@@ -1,0 +1,166 @@
+{
+ "source": "trishullab/PutnamBench @ 5fb50bbcdc24954889e571005dee91c199384360, lean4/src/<name>.lean",
+ "rule": "The shared `open` line is replaced by the official one for exactly these problems; theorem text is unchanged.",
+ "overrides": {
+  "putnam_1963_b1": {
+   "open": "open Topology Filter Polynomial",
+   "reason": "statement did not elaborate with the shared header (audit E1_d027cfc14edc)",
+   "required_constants": [
+    "Polynomial.C",
+    "Polynomial.X"
+   ],
+   "forbidden_constants": []
+  },
+  "putnam_1971_b2": {
+   "open": "open Set MvPolynomial",
+   "reason": "elaborated only because `univ` was auto-bound as an arbitrary variable (missing `open Set`)",
+   "required_constants": [
+    "Set.univ"
+   ],
+   "forbidden_constants": []
+  },
+  "putnam_1985_a3": {
+   "open": "open Set Filter Topology Real",
+   "reason": "statement did not elaborate with the shared header (audit E1_d027cfc14edc)",
+   "required_constants": [
+    "Filter.Tendsto",
+    "Filter.atTop",
+    "nhds",
+    "Real.exp"
+   ],
+   "forbidden_constants": []
+  },
+  "putnam_1988_a2": {
+   "open": "open Set",
+   "reason": "statement did not elaborate with the shared header (audit E1_d027cfc14edc)",
+   "required_constants": [
+    "Set.Ioo",
+    "Real.exp",
+    "DifferentiableOn",
+    "deriv"
+   ],
+   "forbidden_constants": []
+  },
+  "putnam_1995_b4": {
+   "open": "open Filter Topology Real Nat",
+   "reason": "statement did not elaborate with the shared header (audit E1_d027cfc14edc)",
+   "required_constants": [
+    "Real.sqrt"
+   ],
+   "forbidden_constants": [
+    "Nat.sqrt",
+    "Rat.sqrt",
+    "NNReal.sqrt"
+   ]
+  },
+  "putnam_1997_b2": {
+   "open": "open Filter Topology Bornology Set",
+   "reason": "statement did not elaborate with the shared header (audit E1_d027cfc14edc)",
+   "required_constants": [
+    "Bornology.IsBounded",
+    "Set.range",
+    "iteratedDeriv",
+    "deriv"
+   ],
+   "forbidden_constants": []
+  },
+  "putnam_2006_b5": {
+   "open": "open Set",
+   "reason": "statement did not elaborate with the shared header (audit E1_d027cfc14edc)",
+   "required_constants": [
+    "Set.Icc",
+    "IsGreatest",
+    "ContinuousOn",
+    "intervalIntegral"
+   ],
+   "forbidden_constants": []
+  }
+ },
+ "official_open": {
+  "putnam_1962_a5": "",
+  "putnam_1962_a6": "",
+  "putnam_1962_b2": "open MeasureTheory",
+  "putnam_1963_b1": "open Topology Filter Polynomial",
+  "putnam_1964_a4": "open Set Function",
+  "putnam_1964_b2": "open Set Function Filter Topology",
+  "putnam_1965_a6": "open EuclideanGeometry Topology Filter Complex",
+  "putnam_1965_b2": "open EuclideanGeometry Topology Filter Complex",
+  "putnam_1965_b3": "open EuclideanGeometry Topology Filter Complex",
+  "putnam_1966_a1": "",
+  "putnam_1966_a5": "open Topology Filter",
+  "putnam_1966_b6": "open Topology Filter",
+  "putnam_1967_b2": "open Nat Topology Filter",
+  "putnam_1968_a1": "",
+  "putnam_1968_a2": "",
+  "putnam_1968_b2": "open Finset Polynomial",
+  "putnam_1969_a5": "open Matrix Filter Topology Set Nat",
+  "putnam_1970_b5": "open Metric Set EuclideanGeometry Filter Topology",
+  "putnam_1971_a2": "open Set",
+  "putnam_1971_b1": "open Set MvPolynomial",
+  "putnam_1971_b2": "open Set MvPolynomial",
+  "putnam_1972_a5": "open EuclideanGeometry Filter Topology Set",
+  "putnam_1973_b2": "open Nat Set MeasureTheory Topology Filter",
+  "putnam_1975_a1": "open Polynomial",
+  "putnam_1975_b1": "open Polynomial Real Complex",
+  "putnam_1977_a3": "",
+  "putnam_1977_a5": "open RingHom Set Nat",
+  "putnam_1979_a3": "",
+  "putnam_1979_b6": "open Set Topology Filter Polynomial MeasureTheory",
+  "putnam_1980_b3": "",
+  "putnam_1981_b2": "open Topology Filter Set Polynomial Function",
+  "putnam_1982_a5": "",
+  "putnam_1984_b2": "open Topology Filter Nat",
+  "putnam_1985_a3": "open Set Filter Topology Real",
+  "putnam_1985_a4": "open Set Filter Topology Real",
+  "putnam_1986_a1": "",
+  "putnam_1986_a2": "",
+  "putnam_1986_b1": "open Real Equiv",
+  "putnam_1986_b2": "open Real Equiv",
+  "putnam_1987_a1": "",
+  "putnam_1987_b3": "open MvPolynomial Real Nat",
+  "putnam_1988_a2": "open Set",
+  "putnam_1988_b1": "open Set Filter Topology",
+  "putnam_1988_b2": "open Set Filter Topology",
+  "putnam_1990_a1": "open Filter Topology Nat",
+  "putnam_1990_a5": "open Filter Topology Nat",
+  "putnam_1990_a6": "open Filter Topology Nat",
+  "putnam_1991_a2": "open Filter Topology",
+  "putnam_1991_b1": "open Filter Topology",
+  "putnam_1991_b2": "open Filter Topology",
+  "putnam_1992_a1": "open Topology Filter",
+  "putnam_1993_a2": "",
+  "putnam_1993_b1": "",
+  "putnam_1994_b5": "open Filter Topology",
+  "putnam_1995_a1": "",
+  "putnam_1995_a3": "open Filter Topology Real",
+  "putnam_1995_b4": "open Filter Topology Real Nat",
+  "putnam_1997_b2": "open Filter Topology Bornology Set",
+  "putnam_1998_b1": "open Set Function Metric",
+  "putnam_1999_a1": "",
+  "putnam_2000_a2": "open Topology Filter",
+  "putnam_2000_b2": "open Topology Filter Nat",
+  "putnam_2001_a1": "open Topology Filter",
+  "putnam_2001_b1": "open Topology Filter Polynomial Set",
+  "putnam_2001_b2": "open Topology Filter Polynomial Set",
+  "putnam_2003_b4": "open MvPolynomial Set Nat",
+  "putnam_2004_a3": "open Nat Topology Filter",
+  "putnam_2004_b2": "open Nat Topology Filter",
+  "putnam_2004_b4": "open Nat Topology Filter",
+  "putnam_2005_a4": "open Nat Set",
+  "putnam_2005_b1": "open Nat Set",
+  "putnam_2006_b5": "open Set",
+  "putnam_2007_a1": "",
+  "putnam_2007_b1": "open Set Nat",
+  "putnam_2008_a1": "",
+  "putnam_2009_a1": "open Topology MvPolynomial Filter",
+  "putnam_2010_a3": "",
+  "putnam_2010_b1": "open Filter Topology Set",
+  "putnam_2011_b1": "open Topology Filter Matrix",
+  "putnam_2012_a2": "open Matrix",
+  "putnam_2012_b1": "open Matrix Function Real",
+  "putnam_2013_b1": "open Function Set",
+  "putnam_2015_a2": "",
+  "putnam_2018_a1": "",
+  "putnam_2019_a1": "open Topology Filter"
+ }
+}

@@ -1,0 +1,49 @@
+# Agent configuration shared by all systems. Provisional values are fixed after the pilot, before any test run.
+common:
+  sampling: {temperature: 1.0, top_p: 0.95, top_k: null}   # official Goedel-Prover-V2 pipeline settings
+  max_context: 32768          # prompt + output tokens; model limit 40960
+  max_prompt: 10000           # repair prompts are shortened to fit
+  min_call_tokens: 1024       # no call is started with less budget left (same rule for every system)
+  caps: {RETRY: 16384, REPAIR: 12288, RETRIEVE: 16384, SKETCH: 8192, LEMMA: 8192}
+  max_actions: 64
+  retrieval_k: 5
+  actions: [RETRY, REPAIR, RETRIEVE, REPLAN]
+  # eligibility
+  max_repair_depth: 3
+  max_retrieve: 4
+  max_replan: 3
+  replan_after_failures: 2
+  replan_rounds: 2
+  lemma_attempts: 2
+  closing_claim: true         # `claims; have h : <goal> := by sorry; exact h` counts as claims plus one closing gap
+  # M1 score = gain / expected tokens
+  use_error_features: true
+  use_history: true
+  cost_aware: true
+  retrieve_may_repair: true
+  gamma: 0.7
+  boost_progress: 1.3
+  damp_same_error: 0.6
+  boost_stagnation: 1.3
+  boost_unknown: 1.2
+  cost_prior_n: 3
+  # B3
+  hot_start: 2
+  max_breakdowns: 4
+
+verifier:
+  t1_timeout_s: 90
+  t2_timeout_s: 400
+  t2_parallel: 2
+  recycle_after: 150
+
+systems:
+  B1: {policy: B1}
+  B2: {policy: B2}
+  B3: {policy: B3}
+  M1: {policy: M1}
+  M1_no_error_features: {policy: M1, set: {use_error_features: false}}
+  M1_no_retrieve: {policy: M1, set: {actions: [RETRY, REPAIR, REPLAN]}}
+  M1_no_repair: {policy: M1, set: {actions: [RETRY, RETRIEVE, REPLAN], retrieve_may_repair: false}}
+  M1_no_cost: {policy: M1, set: {cost_aware: false}}
+  EXPLORE: {policy: EXPLORE}        # development only: random eligible actions for calibration

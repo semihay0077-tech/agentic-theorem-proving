@@ -1,0 +1,40 @@
+# Lightweight CPU-only checks. No model weights, no GPU, no Lean/Mathlib build, no credentials, no network services.
+# The research regression tests use rule-based mock Lean and mock model (tests/fakes.py); the repository tests check
+# the frozen-file hashes, the run keys of all 12,672 saved episodes and the exact reproduction of the published statistics.
+name: tests
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  cpu-tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.10", "3.12"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Install (CPU only)
+        run: |
+          python -m pip install --upgrade pip
+          pip install -e ".[figures]"
+      - name: Import check
+        run: python -c "import atp, atp_repro, atp.agent.policies, atp.experiment.runner, atp_repro.published; print('imports ok')"
+      - name: Unit, regression and repository-equivalence tests
+        run: python -m unittest discover -s tests -t . -v
+      - name: Mode A demonstration (simulated)
+        run: python scripts/demo.py
+      - name: Mode B reproduction of the published statistics
+        run: python scripts/analyze_results.py
+      - name: Figures from the published results
+        run: python scripts/generate_figures.py --out build/figures

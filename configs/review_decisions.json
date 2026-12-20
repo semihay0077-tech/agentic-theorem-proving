@@ -1,0 +1,104 @@
+{
+ "policy": "Conservative policy approved by the project owner on 2026-12-13: keep only syntactic or demonstrably equivalent statements; exclude substantive differences; never substitute a statement; never use model performance.",
+ "reviewed_review_fingerprint": "f53df9e02d42743e96f1607e074b382a9971986320df953f5cc59f4ae5ebcbbe",
+ "note": "A `keep` decision with a lean_equivalence_check becomes `exclude` if that check fails in the real Lean environment.",
+ "items": {
+  "P1:minif2f/aime_1994_p3": {
+   "decision": "exclude",
+   "reason": "Hypothesis h0 holds only for one x instead of for all x (changed quantifier structure).",
+   "evidence_sha256": "4cecf95bbed65b36e7cb79401d6e8e1dc826d0c913cd40723b080fddd125f593"
+  },
+  "P1:minif2f/algebra_cubrtrp1oncubrtreq3_rcubp1onrcubeq5778": {
+   "decision": "exclude",
+   "reason": "Missing assumption r >= 0 (real powers of negative reals).",
+   "evidence_sha256": "25f18019d779b708307aeae1ad78162d2ca431d82ee616bd456fd1717978f535"
+  },
+  "P1:minif2f/algebra_ineq_nto1onlt2m1on": {
+   "decision": "exclude",
+   "reason": "Changed inequality: strict < instead of <=; false for n = 1.",
+   "evidence_sha256": "83634f55f865db0b1b7215697fd01b8d6509ec4ec646aa97e799343d7cb39e91"
+  },
+  "P1:minif2f/amc12a_2019_p12": {
+   "decision": "exclude",
+   "reason": "Missing positivity assumptions on x and y.",
+   "evidence_sha256": "949646a7ff92c322b656f8981ee78cdf8fe7eeb6258e51dcb39fee0b4525bf54"
+  },
+  "P1:minif2f/amc12a_2020_p10": {
+   "decision": "exclude",
+   "reason": "Changed assumption: 0 < n instead of 1 < n.",
+   "evidence_sha256": "a280520ae0fa78c6a580ed051e220f208abe431eec0dc96dc1a801e6471263fe"
+  },
+  "P1:minif2f/amc12a_2020_p7": {
+   "decision": "exclude",
+   "reason": "a (k^2) instead of (a k)^2: different mathematical expression.",
+   "evidence_sha256": "417a792491b1d95552baee3158442e8daf7b311437ad4062f45e84a46e0ebd8f"
+  },
+  "P1:minif2f/amc12a_2021_p18": {
+   "decision": "keep",
+   "reason": "Syntactic: `25 /. 11` is Rat.divInt 25 11, equal to 25 / 11 in the rationals (checked in Lean).",
+   "evidence_sha256": "39624e62f600a6f5875662813499248bc4bf940f226c8cdfa84f74be6f63a3e2",
+   "lean_equivalence_check": "example : (25 /. 11 : ℚ) = 25 / 11 := by first | norm_num [Rat.divInt_eq_div] | simp [Rat.divInt_eq_div]"
+  },
+  "P1:minif2f/amc12a_2021_p25": {
+   "decision": "exclude",
+   "reason": "Missing assumption N > 0.",
+   "evidence_sha256": "5f50382d199b72e80ff143f135772d842799bdf0fad0d4b0f7bea5ae925b3186"
+  },
+  "P1:minif2f/amc12a_2021_p9": {
+   "decision": "exclude",
+   "reason": "Big-operator precedence: parses as (prod 2^2^k) + 3^2^k with an auto-bound k.",
+   "evidence_sha256": "4b856b506b6393dd80e2cc12c89ca3746e2255ba656c6d08c85d88246a85dfa6"
+  },
+  "P1:minif2f/amc12b_2002_p4": {
+   "decision": "keep",
+   "reason": "Syntactic: `a /. b` is Rat.divInt a b, equal to a / b in the rationals (checked in Lean).",
+   "evidence_sha256": "094e29e1f2015c785d06c7e8c5b3b835e61e49a485af8103cef01fa271d3583e",
+   "lean_equivalence_check": "example (n : ℕ) : (1 /. 2 + 1 /. 3 + 1 /. 7 + 1 /. (n : ℤ) : ℚ) = 1 / 2 + 1 / 3 + 1 / 7 + 1 / (n : ℚ) := by first | simp [Rat.divInt_eq_div] | norm_num [Rat.divInt_eq_div]"
+  },
+  "P1:minif2f/imo_1982_p1": {
+   "decision": "exclude",
+   "reason": "f : N -> N, so the original uses truncated natural subtraction; the correction uses integers.",
+   "evidence_sha256": "e5464affb03927698608025f1dee4be358792ca63ffeb2ea3298e028e33d813d"
+  },
+  "P1:minif2f/induction_pord1p1on2powklt5on2": {
+   "decision": "exclude",
+   "reason": "Big-operator precedence: parses as (prod 1) + 1/2^k with an auto-bound k.",
+   "evidence_sha256": "6926c1dc06b4b91717273ebf7a2b32b2bd4ade10d635998f964fb283ebe7309a"
+  },
+  "P1:minif2f/induction_prod1p1onk3le3m1onn": {
+   "decision": "exclude",
+   "reason": "Big-operator precedence: parses as (prod 1) + 1/k^3 with an auto-bound k.",
+   "evidence_sha256": "c0afb36142c6493d950ed382c257b00c9d54c472856aaff40976174bc2fcb357"
+  },
+  "P1:minif2f/mathd_algebra_158": {
+   "decision": "exclude",
+   "reason": "Big-operator precedence: the sums do not include the trailing + terms.",
+   "evidence_sha256": "c73d09587761d7605a72d19e8b92fba1844a816e2a194633138415e59e2ba7f0"
+  },
+  "P1:minif2f/mathd_algebra_275": {
+   "decision": "exclude",
+   "reason": "Exponent 1/4 is natural-number division (= 0) in the original.",
+   "evidence_sha256": "9faca9d641667503e24ab98126dbc4cf305f084ce8eabd873e0418c5c8fb51a0"
+  },
+  "P1:minif2f/mathd_algebra_314": {
+   "decision": "exclude",
+   "reason": "1/4 is natural-number division (= 0) in the original.",
+   "evidence_sha256": "47699a68ab25310a4aa9e1ee190445742bf567a9b6ffe97d3ac98976450ab5f9"
+  },
+  "P1:minif2f/mathd_algebra_342": {
+   "decision": "exclude",
+   "reason": "Big-operator precedence: parses as (sum a) + k*d with an auto-bound k.",
+   "evidence_sha256": "b17e74129d0634738e2d41167bbde41af87473a74c5bb41c38ba8e5da0d051c4"
+  },
+  "P1:minif2f/mathd_numbertheory_343": {
+   "decision": "exclude",
+   "reason": "Big-operator precedence: parses as (prod 2*k) + 1.",
+   "evidence_sha256": "24b522c99ac46edc0494a76852f02bdeb76679e9f2bca981ad9d9163fe459171"
+  },
+  "P1:minif2f/mathd_numbertheory_618": {
+   "decision": "exclude",
+   "reason": "Missing assumption n > 0.",
+   "evidence_sha256": "eed534b8fa93a5104b80dbd5ded6143a686ea4d1b66e238f35c79a1469de5b0f"
+  }
+ }
+}

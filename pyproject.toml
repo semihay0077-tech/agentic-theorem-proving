@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "agentic-theorem-proving"
+version = "1.0.0"
+description = "Cost-aware multi-action agentic theorem proving in Lean 4: research code, frozen configuration and reproducibility tools"
+readme = "README.md"
+requires-python = ">=3.10"
+authors = [{ name = "Semih Ay" }]
+# license: MIT proposed for the original implementation, subject to author and rights-holder approval (docs/licensing.md)
+dependencies = ["pyyaml>=6.0", "numpy>=1.24"]
+
+[project.optional-dependencies]
+figures = ["matplotlib>=3.7"]
+corrections = ["huggingface_hub", "pandas", "pyarrow"]   # optional Stage 2 cross-check of miniF2F corrections
+dev = ["pytest>=7"]
+
+# Use an editable install (`pip install -e .`): the code reads configs/ and results/ relative to the repository.
+[tool.setuptools.packages.find]
+where = ["src"]
+include = ["atp*", "atp_repro*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

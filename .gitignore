@@ -1,0 +1,46 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+build/
+dist/
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+
+# Experiment workspaces, model weights, Lean builds, indexes and caches (never commit; see docs/reproducibility.md)
+/atp_work/
+/workspace/
+/experiments/
+/artifacts/
+/datasets/
+*.safetensors
+*.bin
+*.gguf
+*.olean
+*.ilean
+.lake/
+lake-packages/
+*.zst
+*.tar
+*.tar.gz
+call_cache/
+vllm_env/
+*.log
+
+# Result bundles and archives are distributed separately (reproducibility archive)
+*_results_bundle*.zip
+*.zip
+
+# Secrets and local settings
+.env
+*.pem
+*.key
+credentials*.json
+token*.json
+.DS_Store
+Thumbs.db

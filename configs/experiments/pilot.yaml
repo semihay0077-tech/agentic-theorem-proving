@@ -1,0 +1,4 @@
+# Development problems only (20 miniF2F + 20 PutnamBench).
+budget: 32768                 # generated tokens per problem, provisional (D-03)
+seeds: [101]
+pool_attempts: 4              # independent attempts per problem for length statistics and B3 calibration

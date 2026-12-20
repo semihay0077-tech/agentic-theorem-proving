@@ -1,0 +1,20 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Statement-compatibility audit record (datasets/audit/<env>.jsonl, one checksummed line each)",
+  "description": "ELABORATES_WITH_PLACEHOLDER means the statement elaborates with a `sorry` placeholder. It is NOT a proof.",
+  "type": "object",
+  "required": ["ts", "event", "key", "env_id", "problem_id", "dataset", "name", "source_key", "source_split",
+               "statement_sha256", "status", "seconds", "errors", "warnings", "timeout", "_crc"],
+  "properties": {
+    "event": {"const": "result"},
+    "key": {"type": "string", "description": "<env_id>::<problem_id>"},
+    "status": {"enum": ["ELABORATES_WITH_PLACEHOLDER", "STATEMENT_ERROR", "NO_PLACEHOLDER_WARNING", "TIMEOUT",
+                        "REPL_FAILURE"]},
+    "errors": {"type": "array", "items": {"type": "object", "required": ["data"]}},
+    "warnings": {"type": "array", "items": {"type": "string"}},
+    "failure": {"type": ["string", "null"]},
+    "timeout": {"type": "boolean"},
+    "seconds": {"type": "number"},
+    "_crc": {"type": "string", "description": "first 12 hex chars of SHA-256 of the canonical record without _crc"}
+  }
+}

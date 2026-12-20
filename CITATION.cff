@@ -1,0 +1,22 @@
+cff-version: 1.2.0
+message: "If you use this software or its results, please cite it as below."
+type: software
+title: "Beyond Binary Routing: Cost-Aware Multi-Action Agentic Theorem Proving in Lean 4"
+abstract: >-
+  Research code, frozen configuration, saved experimental records and reproducibility tools for a controlled,
+  matched-budget comparison of a calibrated multi-action controller (RETRY, REPAIR, RETRIEVE, REPLAN) with
+  independent sampling, a fixed repair schedule and an adapted binary router, on 528 Lean 4 theorems
+  (12,672 episodes, Goedel-Prover-V2-8B).
+authors:
+  - given-names: Semih
+    family-names: Ay
+version: 1.0.0
+repository-code: "https://github.com/semihay0077-tech/agentic-theorem-proving"
+keywords:
+  - automated theorem proving
+  - Lean 4
+  - large language model agents
+  - cost-aware routing
+  - compiler feedback
+  - reproducibility
+license: MIT   # proposed for the original implementation; subject to final author and rights-holder approval

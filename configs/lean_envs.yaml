@@ -1,0 +1,23 @@
+# Candidate Lean 4.9-era environments (D-05). Provenance verified from repository pages on 2026-12-10.
+# Values marked "expected" are re-checked against the cloned repository by the notebook; a mismatch aborts.
+candidates:
+  E1:
+    description: "Goedel-Prover-V2 / DeepSeek-Prover-V1.5 Mathlib fork (prover's own evaluation environment)"
+    repo: https://github.com/xinhjBrant/mathlib4.git
+    commit: 2f65ba7f1a9144b20c8e7358513548e317d26de1
+    expected_toolchain: "leanprover/lean4:v4.9.0-rc1"
+    expected_repl_package: {name: REPL, url: "https://github.com/xinhjBrant/repl.git", rev: 3334a97b268ecc67beb36a75787f7e831208a724}
+    used_by: ["Goedel-Prover-V2 (submodule mathlib4 @ 2f65ba7)", "DeepSeek-Prover-V1.5 (submodule mathlib4 @ 2f65ba7)"]
+  E2:
+    description: "Mathlib fork used by Rognvaldsson et al. (eth-sri/optimizing-lean-agents submodule)"
+    repo: https://github.com/PeatyC/mathlib4.git
+    commit: b23c7a954ffb397f893f4d921149c030d2a443cb
+    expected_toolchain: "leanprover/lean4:v4.9.0"
+    expected_repl_package: {name: REPL, url: "https://github.com/xinhjBrant/repl.git", rev: c6199a81de2a7e16cb27d6f85f56cff7043cd27f}
+    used_by: ["eth-sri/optimizing-lean-agents @ e6c78653 (submodule mathlib4 @ b23c7a9)"]
+
+# Benchmark header used by both prover lineages (verbatim from DeepSeek-Prover-V1.5 minif2f.jsonl `header`
+# and Goedel-Prover-V2 lean_compiler/repl_scheduler.py DEFAULT_IMPORTS).
+header: "import Mathlib\nimport Aesop\n\nset_option maxHeartbeats 0\n\nopen BigOperators Real Nat Topology Rat\n\n"
+
+elan_installer: https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh

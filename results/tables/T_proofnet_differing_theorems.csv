@@ -1,0 +1,12 @@
+problem_id,M1_solved_seeds,B3_solved_seeds,B1,B2,M1_solving_steps,ablations
+proofnet/exercise_4_5_17,1,0,0,0,303:RETRIEVE(proof)@step7,"{""M1_no_cost"": 1, ""M1_no_repair"": 1, ""M1_no_retrieve"": 0, ""M1_no_error_features"": 0}"
+proofnet/exercise_7_4_27,2,0,0,1,101:RETRIEVE(repair)@step4; 202:REPAIR@step6,"{""M1_no_cost"": 2, ""M1_no_repair"": 1, ""M1_no_retrieve"": 0, ""M1_no_error_features"": 2}"
+proofnet/exercise_3_2_21,2,1,1,2,101:REPAIR@step3; 202:RETRY@step0,"{""M1_no_cost"": 2, ""M1_no_repair"": 1, ""M1_no_retrieve"": 2, ""M1_no_error_features"": 2}"
+proofnet/exercise_5_1_8,3,2,2,2,101:REPAIR@step5; 202:REPAIR@step3; 303:RETRY@step0,"{""M1_no_cost"": 3, ""M1_no_repair"": 1, ""M1_no_retrieve"": 3, ""M1_no_error_features"": 3}"
+proofnet/exercise_10_1_13,3,0,0,0,101:RETRIEVE(proof)@step1; 202:RETRIEVE(proof)@step4; 303:RETRIEVE(proof)@step1,"{""M1_no_cost"": 3, ""M1_no_repair"": 3, ""M1_no_retrieve"": 0, ""M1_no_error_features"": 3}"
+proofnet/exercise_11_2_13,3,1,1,1,101:RETRIEVE(proof)@step4; 202:REPAIR@step1; 303:REPAIR@step5,"{""M1_no_cost"": 3, ""M1_no_repair"": 2, ""M1_no_retrieve"": 1, ""M1_no_error_features"": 3}"
+proofnet/exercise_1_3_8,2,1,1,2,202:REPAIR@step2; 303:RETRY@step0,"{""M1_no_cost"": 2, ""M1_no_repair"": 1, ""M1_no_retrieve"": 1, ""M1_no_error_features"": 2}"
+proofnet/exercise_7_1_12,3,2,2,2,101:REPAIR@step2; 202:RETRY@step0; 303:REPAIR@step3,"{""M1_no_cost"": 3, ""M1_no_repair"": 3, ""M1_no_retrieve"": 3, ""M1_no_error_features"": 3}"
+proofnet/exercise_2_1_18,1,0,0,0,101:REPAIR@step6,"{""M1_no_cost"": 1, ""M1_no_repair"": 1, ""M1_no_retrieve"": 1, ""M1_no_error_features"": 1}"
+proofnet/exercise_3_4_5b,3,2,2,2,101:RETRIEVE(proof)@step2; 202:REPAIR@step3; 303:RETRIEVE(proof)@step4,"{""M1_no_cost"": 3, ""M1_no_repair"": 1, ""M1_no_retrieve"": 3, ""M1_no_error_features"": 3}"
+proofnet/exercise_2_46,1,0,0,1,303:REPAIR@step2,"{""M1_no_cost"": 1, ""M1_no_repair"": 0, ""M1_no_retrieve"": 1, ""M1_no_error_features"": 1}"

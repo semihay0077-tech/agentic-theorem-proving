@@ -1,0 +1,88 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Split manifest (reports/splits_provisional.json, artifacts/splits_frozen/split_manifest.json)",
+  "type": "object",
+  "required": [
+    "salt",
+    "dev",
+    "pilot",
+    "test",
+    "pool_sizes",
+    "shortfalls",
+    "allocation",
+    "fingerprint",
+    "excluded",
+    "env_key",
+    "config_hash_selection",
+    "dataset_fingerprint",
+    "status"
+  ],
+  "properties": {
+    "salt": {
+      "type": "string"
+    },
+    "dev": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "pilot": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "subset of dev"
+    },
+    "test": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "disjoint from dev"
+    },
+    "pool_sizes": {
+      "type": "object"
+    },
+    "shortfalls": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "dataset",
+          "partition",
+          "target",
+          "available"
+        ]
+      }
+    },
+    "excluded": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "string",
+        "pattern": "^(statement_does_not_elaborate|exact_duplicate_of_dev_statement|approved_review:.+)$"
+      }
+    },
+    "fingerprint": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "env_key": {
+      "type": "string"
+    },
+    "status": {
+      "enum": [
+        "PROVISIONAL",
+        "FROZEN"
+      ]
+    },
+    "review_fingerprint": {
+      "type": "string",
+      "description": "FROZEN only"
+    },
+    "decisions": {
+      "type": "object",
+      "description": "FROZEN only: review item id -> exclude|keep"
+    }
+  }
+}

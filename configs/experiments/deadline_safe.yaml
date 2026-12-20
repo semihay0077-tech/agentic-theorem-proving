@@ -1,0 +1,3 @@
+# Fallback scope if the pilot shows that the preferred scope cannot finish in time. Replaces main/ablation values.
+main: {systems: [B1, B2, B3, M1], budget: 32768, seeds: [101], test_problems: {minif2f: 50, putnambench: 30}}
+ablation: {systems: [M1_no_cost, M1_no_repair, M1_no_retrieve, M1_no_error_features], budget: 32768, seeds: [101]}

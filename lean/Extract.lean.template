@@ -1,0 +1,105 @@
+/-
+Declaration extractor for the leakage-safe retrieval corpus (Stage 2, task 2.6).
+
+Rendered by `atp.pipeline.render_extractor()` (output paths and limit substituted), then run as
+    lake env lean <rendered file>
+from inside the pinned Mathlib checkout. It imports exactly the benchmark header imports, so the
+extracted environment is the environment that the prover's proofs are checked in (import-level view).
+
+Outputs (paths are arguments of the command in the last line):
+  JSONL, one object per imported constant: name, kind, module, type (pretty-printed), doc
+  plain text, every module name present in the imported environment
+Limit 0 extracts everything. A positive limit is the compatibility test: a few known declarations
+plus that many constants.
+
+API checked against the Lean v4.9.0-rc1 sources (docs/STAGE2_REV1_HOTFIX2.md):
+  * `ModuleIdx` is a `def`, not an abbreviation, of `Nat`: array access needs `idx.toNat`.
+  * `Lean.Meta.ppExpr` never throws; it returns an error text. `Lean.PrettyPrinter.ppExpr` throws.
+-/
+import Mathlib
+import Aesop
+
+open Lean Meta Elab Command
+
+namespace ATPExtract
+
+def kindOf : ConstantInfo → String
+  | .axiomInfo _  => "axiom"
+  | .defnInfo _   => "def"
+  | .thmInfo _    => "theorem"
+  | .opaqueInfo _ => "opaque"
+  | .quotInfo _   => "quot"
+  | .inductInfo _ => "inductive"
+  | .ctorInfo _   => "ctor"
+  | .recInfo _    => "rec"
+
+def skipName (env : Environment) (n : Name) : Bool :=
+  n.isInternal || isPrivateName n || isAuxRecursor env n || isNoConfusion env n ||
+    Lean.Meta.isMatcherCore env n
+
+/-- Module that declares `n`; `none` for constants of this file and for an invalid index. -/
+def moduleOf? (env : Environment) (n : Name) : Option Name :=
+  match env.getModuleIdxFor? n with
+  | some idx => env.header.moduleNames.get? idx.toNat
+  | none => none
+
+/-- `none` if pretty-printing fails. Each call starts from a fresh `MetaM` state, so nothing accumulates,
+and failures of every kind (including recursion limits) arrive here as `IO` errors. -/
+def ppType (ctx : PPContext) (e : Expr) : IO (Option String) := do
+  try
+    let fmt ← ctx.runMetaM (Lean.PrettyPrinter.ppExpr e)
+    return some (toString fmt)
+  catch _ =>
+    return none
+
+def probeNames : List Name :=
+  [`Nat.add_comm, `Nat.Prime, `Finset.sum_range_succ, `Real.sqrt_lt_sqrt]
+
+def extractTo (env : Environment) (opts : Options) (declsPath modsPath : String) (limit : Nat) : IO Unit := do
+  let hm ← IO.FS.Handle.mk modsPath IO.FS.Mode.write
+  for m in env.header.moduleNames do
+    hm.putStrLn m.toString
+  hm.flush
+  let h ← IO.FS.Handle.mk declsPath IO.FS.Mode.write
+  let all := env.constants.toList
+  let probes := probeNames.filterMap fun n => (env.find? n).map fun ci => (n, ci)
+  let consts := if limit == 0 then all else probes ++ all.take limit
+  IO.println s!"[atp_extract] constants in environment: {all.length}"
+  let ctx : PPContext := { env := env, opts := opts }
+  let t0 ← IO.monoMsNow
+  let mut count : Nat := 0
+  let mut ppErrors : Nat := 0
+  let mut noModule : Nat := 0
+  for (n, ci) in consts do
+    if skipName env n then continue
+    match moduleOf? env n with
+    | none => noModule := noModule + 1
+    | some m =>
+      let ty? ← ppType ctx ci.type
+      if ty?.isNone then
+        ppErrors := ppErrors + 1
+      let doc? ← findDocString? env n
+      let docJson := match doc? with
+        | some d => Json.str d
+        | none => Json.null
+      let j := Json.mkObj [
+        ("name", Json.str n.toString),
+        ("kind", Json.str (kindOf ci)),
+        ("module", Json.str m.toString),
+        ("type", Json.str (ty?.getD "<pp-error>")),
+        ("doc", docJson)]
+      h.putStrLn j.compress
+      count := count + 1
+  h.flush
+  let t1 ← IO.monoMsNow
+  IO.println s!"[atp_extract] done: written={count} pp_errors={ppErrors} no_module={noModule} processed={consts.length} loop_ms={t1 - t0}"
+
+elab "#atp_extract " out:str mods:str limit:num : command => do
+  let env ← getEnv
+  let opts ← getOptions
+  extractTo env opts out.getString mods.getString limit.getNat
+
+end ATPExtract
+
+set_option maxHeartbeats 0 in
+#atp_extract "__DECLS__" "__MODULES__" __LIMIT__

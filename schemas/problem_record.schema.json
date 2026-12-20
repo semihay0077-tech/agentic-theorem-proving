@@ -1,0 +1,20 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Problem record (datasets/problems_all.jsonl, artifacts/splits_frozen/*.jsonl)",
+  "type": "object",
+  "required": ["problem_id", "dataset", "name", "source_key", "source_split", "header", "header_origin",
+               "formal_statement", "statement_sha256", "category", "extra"],
+  "properties": {
+    "problem_id": {"type": "string", "pattern": "^(minif2f|putnambench)/.+$"},
+    "dataset": {"enum": ["minif2f", "putnambench"]},
+    "name": {"type": "string"},
+    "source_key": {"type": "string", "description": "key in configs/datasets.yaml"},
+    "source_split": {"enum": ["valid", "test", "train"]},
+    "header": {"type": "string"},
+    "header_origin": {"enum": ["record", "config"]},
+    "formal_statement": {"type": "string", "description": "verbatim from the pinned source; never edited"},
+    "statement_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "category": {"type": "string"},
+    "extra": {"type": "object"}
+  }
+}

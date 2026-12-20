@@ -1,0 +1,32 @@
+system,final_action,n
+B1,RETRY,132
+B1,shared first attempt,486
+B2,REPAIR,98
+B2,RETRY,43
+B2,shared first attempt,486
+B3,RETRY,131
+B3,shared first attempt,486
+M1,REPAIR,97
+M1,REPLAN(assembled lemmas),1
+M1,REPLAN(sketch=complete proof),2
+M1,RETRIEVE,45
+M1,shared first attempt,486
+M1_no_cost,REPAIR,96
+M1_no_cost,REPLAN(assembled lemmas),1
+M1_no_cost,REPLAN(sketch=complete proof),3
+M1_no_cost,RETRIEVE,45
+M1_no_cost,shared first attempt,485
+M1_no_repair,REPLAN(assembled lemmas),10
+M1_no_repair,REPLAN(sketch=complete proof),16
+M1_no_repair,RETRIEVE,98
+M1_no_repair,RETRY,3
+M1_no_repair,shared first attempt,486
+M1_no_retrieve,REPAIR,88
+M1_no_retrieve,REPLAN(assembled lemmas),5
+M1_no_retrieve,REPLAN(sketch=complete proof),18
+M1_no_retrieve,RETRY,18
+M1_no_retrieve,shared first attempt,486
+M1_no_error_features,REPAIR,97
+M1_no_error_features,REPLAN(sketch=complete proof),1
+M1_no_error_features,RETRIEVE,46
+M1_no_error_features,shared first attempt,486

@@ -1,0 +1,4 @@
+# APPROVED on 2026-12-14 after the pilot; frozen before any test result existed. All frozen test problems, one seed.
+main: {systems: [B1, B2, B3, M1], budget: 32768, seeds: [101], test_problems: {minif2f: 100, putnambench: 43}}
+ablation: {systems: [M1_no_cost, M1_no_repair, M1_no_retrieve, M1_no_error_features], budget: 32768, seeds: [101]}
+extension_seeds: [202, 303]        # optional, in this order, only after seed 101 is complete

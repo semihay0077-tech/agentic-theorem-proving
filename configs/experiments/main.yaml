@@ -1,0 +1,5 @@
+# LOCKED: needs review/main_experiment_approval.json. Budget, seeds and scope are finalised after the pilot.
+systems: [B1, B2, B3, M1]
+budget: 32768
+seeds: [101, 202, 303]
+test_problems: {minif2f: 100, putnambench: 43}

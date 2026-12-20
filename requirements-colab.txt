@@ -1,0 +1,7 @@
+# Mode C (full experiments) on Google Colab. Only these lightweight packages are installed with pip here.
+# The inference stack is NOT listed: atp.model.backends installs it into its own virtual environment with exact pins
+# (vLLM 0.34.0, torch 2.14.0+cu130, `uv --exclude-newer 2026-12-01`), and Lean/Mathlib are built from pinned commits
+# by atp.pipeline (configs/lean_envs.yaml). See docs/reproducibility.md and docs/hardware_requirements.md.
+pyyaml>=6.0
+numpy>=1.24
+huggingface_hub       # benchmark download (pre-installed on Colab)

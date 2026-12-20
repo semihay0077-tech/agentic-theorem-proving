@@ -1,0 +1,4 @@
+# LOCKED together with main.yaml (same problems, same approval).
+systems: [M1_no_error_features, M1_no_retrieve, M1_no_repair, M1_no_cost]
+budget: 32768
+seeds: [101, 202, 303]

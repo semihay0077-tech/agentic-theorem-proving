@@ -1,0 +1,21 @@
+{
+  "backend": {
+    "backend": "vllm",
+    "cuda": "13.0",
+    "max_context": 32768,
+    "model": "Goedel-LM/Goedel-Prover-V2-8B",
+    "precision": "bf16",
+    "revision": "dfd02e6271a58375dfbf3ece0175277cf6b6a89a",
+    "torch": "2.14.0+cu130",
+    "transformers": "5.22.2",
+    "vllm": "0.34.0"
+  },
+  "calibration_hash": "7800e01c742c0081",
+  "code": "1b72a37d6f13bdf7",
+  "experiment_hash": "6dc1672ed716a1e4",
+  "gpu": "A100",
+  "scope": "intermediate",
+  "splits": "03ac89af0b4fef1aee0364ef7a9786705f8e06af68a184349079897282562fa9",
+  "statement": "I approve the intermediate scope after evaluating the pilot",
+  "utc": "2026-12-13T22:35:59.440901Z"
+}

@@ -1,0 +1,7 @@
+# Reduced pilot for a T4 (development problems only). Same systems, actions and rules as pilot.yaml; half the token budget and
+# half the per-call limits, identical for every system. `problems` are the first ones in a fixed hash order.
+budget: 16384
+seeds: [101]
+pool_attempts: 4
+problems: {minif2f: 8, putnambench: 8}
+agent_common: {caps: {RETRY: 8192, REPAIR: 6144, RETRIEVE: 8192, SKETCH: 4096, LEMMA: 4096}}

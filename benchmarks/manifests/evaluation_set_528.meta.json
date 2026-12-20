@@ -1,0 +1,81 @@
+{
+ "expanded": {
+  "counts": {
+   "matholympiad": 88,
+   "minif2f": 227,
+   "proofnet": 170,
+   "putnambench": 43
+  },
+  "fingerprint": "b5ea780d34b89b92af036e73f9cb79da0d5453f8365f8a84c7723822e0a23734",
+  "hotfix": "stage8c_hotfix1",
+  "kind": "expanded",
+  "rules": {
+   "IDS": "a source name shared by records with different content gets `__` + sha256(source header + newline + source statement)[:8]; the source name is kept in extra.source_id (hotfix 1)",
+   "R0": "ProofNet entries stated as `def` (constructions) are not theorems",
+   "R1": "statement must elaborate with autoImplicit false under the E1 environment (one retry with 3x timeout)",
+   "R2": "exact normalised duplicate of any Stage 2 problem or a higher-priority new problem",
+   "R3": "near duplicate, character 5-gram Jaccard >= 0.85",
+   "R4": "same competition problem identifier (e.g. imo 1959 p1) as an earlier problem",
+   "R5": "benchmark identifier encoded in a declaration name of the E1 environment, or the theorem name in an imported source file",
+   "R6": "statements that need own definitions or notation before the theorem or in the header (frozen verifier interface accepts only `open` lines)",
+   "miniF2F": "Stage 2 eligibility, exclusions and approved review decisions unchanged"
+  },
+  "salt": "DSAI582-ATP-2026-stage8c",
+  "sources": {
+   "matholympiad": {
+    "revision": "Goedel-LM/MathOlympiadBench@1397f5ece2baea32fc65c0a156d7670fc9842f5b",
+    "sha256": "f286b8942a7b9517be103139d2240adaeabbc1e5f195eb2817aacf9109b1bb95",
+    "url": "https://huggingface.co/datasets/Goedel-LM/MathOlympiadBench/resolve/1397f5ece2baea32fc65c0a156d7670fc9842f5b/MOBench.jsonl"
+   },
+   "proofnet": {
+    "revision": "deepseek-ai/DeepSeek-Prover-V1.5@2c4ba9119eef74d0d611f494261b2c5bae98c69a (same commit as miniF2F)",
+    "sha256": "4a4d4fd69f45d6180830f12a73adb8a7e04915f651f3fa44a2877082fe252132",
+    "url": "https://raw.githubusercontent.com/deepseek-ai/DeepSeek-Prover-V1.5/2c4ba9119eef74d0d611f494261b2c5bae98c69a/datasets/proofnet.jsonl"
+   }
+  }
+ },
+ "new_problems": {
+  "counts": {
+   "matholympiad": 88,
+   "minif2f": 127,
+   "proofnet": 170
+  },
+  "fingerprint": "bce60d0a50c71a0c7e58490b3f54e19130e9edf95edb466c8f9e9295c8eccd78",
+  "hotfix": "stage8c_hotfix1",
+  "kind": "new_problems",
+  "rules": {
+   "IDS": "a source name shared by records with different content gets `__` + sha256(source header + newline + source statement)[:8]; the source name is kept in extra.source_id (hotfix 1)",
+   "R0": "ProofNet entries stated as `def` (constructions) are not theorems",
+   "R1": "statement must elaborate with autoImplicit false under the E1 environment (one retry with 3x timeout)",
+   "R2": "exact normalised duplicate of any Stage 2 problem or a higher-priority new problem",
+   "R3": "near duplicate, character 5-gram Jaccard >= 0.85",
+   "R4": "same competition problem identifier (e.g. imo 1959 p1) as an earlier problem",
+   "R5": "benchmark identifier encoded in a declaration name of the E1 environment, or the theorem name in an imported source file",
+   "R6": "statements that need own definitions or notation before the theorem or in the header (frozen verifier interface accepts only `open` lines)",
+   "miniF2F": "Stage 2 eligibility, exclusions and approved review decisions unchanged"
+  },
+  "salt": "DSAI582-ATP-2026-stage8c",
+  "sources": {
+   "matholympiad": {
+    "revision": "Goedel-LM/MathOlympiadBench@1397f5ece2baea32fc65c0a156d7670fc9842f5b",
+    "sha256": "f286b8942a7b9517be103139d2240adaeabbc1e5f195eb2817aacf9109b1bb95",
+    "url": "https://huggingface.co/datasets/Goedel-LM/MathOlympiadBench/resolve/1397f5ece2baea32fc65c0a156d7670fc9842f5b/MOBench.jsonl"
+   },
+   "proofnet": {
+    "revision": "deepseek-ai/DeepSeek-Prover-V1.5@2c4ba9119eef74d0d611f494261b2c5bae98c69a (same commit as miniF2F)",
+    "sha256": "4a4d4fd69f45d6180830f12a73adb8a7e04915f651f3fa44a2877082fe252132",
+    "url": "https://raw.githubusercontent.com/deepseek-ai/DeepSeek-Prover-V1.5/2c4ba9119eef74d0d611f494261b2c5bae98c69a/datasets/proofnet.jsonl"
+   }
+  }
+ },
+ "note": "Order of rows = manifest order used by the Stage 9 analysis (it fixes the bootstrap strata). Statement text is not redistributed; rebuild it from the pinned sources and check statement_sha256.",
+ "original_143": {
+  "counts": {
+   "minif2f": 100,
+   "putnambench": 43
+  },
+  "fingerprint": "2029491ef6b20c2f4e9ad9e3a611b751f0570f434949ac509acce4db5b8f013f",
+  "kind": "original_143",
+  "stage2_split_fingerprint": "03ac89af0b4fef1aee0364ef7a9786705f8e06af68a184349079897282562fa9"
+ }
+}

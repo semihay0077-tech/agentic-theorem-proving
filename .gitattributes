@@ -1,0 +1,17 @@
+# Default: normalise text files to LF.
+* text=auto eol=lf
+
+# Files copied unchanged from the research code are hashed (provenance/frozen_files.sha256, run keys).
+# Store and check them out byte for byte, with no line-ending conversion.
+src/atp/** -text
+configs/** -text
+lean/** -text
+schemas/** -text
+src/atp_repro/stage9/*.py -text
+results/summary/*.json -text
+results/tables/** -text
+
+# Binary results
+*.gz binary
+*.pdf binary
+*.png binary
